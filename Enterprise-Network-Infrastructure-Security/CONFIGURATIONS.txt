@@ -1,0 +1,321 @@
+========================================
+PROJECT CONFIGURATIONS
+========================================
+
+Project: Enterprise Network Security
+Platform: Cisco Packet Tracer
+
+
+========================================
+1. R-SALEEM
+========================================
+
+Hostname:
+R-SALEEM
+
+Interfaces:
+
+GigabitEthernet0/0
+  Description: Link to Net-02 Switch
+  IP Address: 192.161.52.1
+  Subnet Mask: 255.255.255.192
+  ACL In: SALEEM-ACL
+
+GigabitEthernet0/1
+  Description: Link to R-LName
+  IP Address: 10.10.10.9
+  Subnet Mask: 255.255.255.252
+  ACL Out: 52
+
+GigabitEthernet0/2
+  Description: Link to ASA Firewall
+  IP Address: 20.20.20.9
+  Subnet Mask: 255.255.255.252
+
+Routing:
+
+ip route 192.161.52.64 255.255.255.192 10.10.10.10
+
+
+AAA / Authentication:
+
+aaa new-model
+aaa authentication login AL_RAHIMI local
+aaa authentication login CYS3 group tacacs+ enable
+aaa authentication login SALEEM group radius local
+
+
+Local Users:
+
+AL_RAHIMI - Privilege 9
+Guest - Privilege 4
+SALEEM - Privilege 15
+
+
+Security:
+
+login block-for 100 attempts 4 within 25
+
+security passwords min-length 8
+
+Password encryption enabled.
+
+
+ACL 52:
+
+deny host 192.161.52.18
+permit any
+
+
+ACL 121:
+
+deny udp host 192.161.52.18 host 192.161.52.80
+deny tcp host 192.161.52.5 host 192.161.52.125 eq ftp
+deny tcp host 192.161.52.29 host 192.161.52.124 eq smtp
+permit ip any any
+
+
+SALEEM-ACL:
+
+permit udp host 192.161.52.18 host 192.161.52.80
+deny icmp 192.161.52.0 0.0.0.63 host 192.161.52.80 echo
+deny tcp host 192.161.52.29 any eq www
+deny tcp host 192.161.52.29 any eq 443
+permit ip any any
+
+
+TACACS+:
+
+Server: 192.161.52.123
+Key: CYS-SALEEM
+
+
+RADIUS:
+
+Server: 192.161.52.123
+Authentication Port: 1645
+Key: CYS-52
+
+
+VTY:
+
+login authentication SALEEM
+
+
+========================================
+2. R-AL_RAHIMI
+========================================
+
+Hostname:
+R-AL_RAHIMI
+
+Interfaces:
+
+GigabitEthernet0/0
+  Description: Link to Net-01 Switch
+  IP Address: Not configured
+
+GigabitEthernet0/1
+  Description: Link to R-FName
+  IP Address: 10.10.10.10
+  Subnet Mask: 255.255.255.252
+
+GigabitEthernet0/2
+  Description: Link to Net-01 (Admin Network)
+  IP Address: 192.161.52.65
+  Subnet Mask: 255.255.255.192
+
+
+Routing:
+
+ip route 192.161.52.0 255.255.255.192 10.10.10.9
+
+
+Local Users:
+
+AL_RAHIMI - Privilege 9
+Guest - Privilege 4
+SALEEM - Privilege 15
+
+
+Security:
+
+login block-for 100 attempts 4 within 25
+
+security passwords min-length 8
+
+
+========================================
+3. ASA FIREWALL
+========================================
+
+Hostname:
+ciscoasa
+
+ASA Version:
+9.6(1)
+
+Interfaces:
+
+GigabitEthernet1/1
+  Description: Link to Net-03
+  IP Address: 192.168.52.1
+  Subnet Mask: 255.255.255.0
+
+GigabitEthernet1/2
+  Description: Link to R-FName
+  IP Address: 20.20.20.10
+  Subnet Mask: 255.255.255.252
+
+GigabitEthernet1/3 - 1/8:
+  Shutdown
+
+
+Management1/1:
+  Management-only
+  Shutdown
+
+
+Inspection:
+
+DNS inspection enabled
+FTP inspection enabled
+TFTP inspection enabled
+
+
+Global Policy:
+
+global_policy
+
+Applied globally through:
+
+service-policy global_policy global
+
+
+Telnet Timeout:
+5 minutes
+
+SSH Timeout:
+5 minutes
+
+
+========================================
+4. AAA-SERVER
+========================================
+
+Hostname:
+AAA-SERVER
+
+IPv4 Address:
+192.161.52.123
+
+Subnet Mask:
+255.255.255.192
+
+Default Gateway:
+192.161.52.65
+
+Network:
+192.161.52.64/26
+
+
+AAA Service:
+
+Status: OFF
+
+RADIUS Port:
+1645
+
+
+========================================
+5. SWITCH0
+========================================
+
+Hostname:
+Switch
+
+Model:
+Cisco 2960
+
+Spanning Tree:
+PVST
+
+All FastEthernet interfaces:
+Default configuration
+
+GigabitEthernet0/1:
+Default configuration
+
+GigabitEthernet0/2:
+Default configuration
+
+VLAN 1:
+No IP address
+Shutdown
+
+
+========================================
+6. SWITCH1
+========================================
+
+Hostname:
+Switch
+
+Model:
+Cisco 2960
+
+Spanning Tree:
+PVST
+
+All interfaces:
+Default configuration
+
+VLAN 1:
+No IP address
+Shutdown
+
+
+========================================
+7. SWITCH2
+========================================
+
+Hostname:
+Switch
+
+Model:
+Cisco 2960
+
+Spanning Tree:
+PVST
+
+All interfaces:
+Default configuration
+
+VLAN 1:
+No IP address
+Shutdown
+
+
+========================================
+8. SERVER NETWORK
+========================================
+
+Servers visible in Net-01:
+
+- AAA-SERVER
+- MAIL-SERVER
+- HTTP-SERVER
+- FTP-SERVER
+
+AAA-SERVER:
+
+IP: 192.161.52.123
+Mask: 255.255.255.192
+Gateway: 192.161.52.65
+
+Additional server IP/service information should be documented from the corresponding device configuration.
+
+
+========================================
+END OF CONFIGURATIONS
+========================================
