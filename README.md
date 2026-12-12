@@ -58,9 +58,9 @@ The router configuration files used in this project are available in the `Config
 
 ## Author
 
-**Saleem Al-Rhimi**
+**Saleem Al-Rahimi**
 
-Cybersecurity Student
+Cybersecurity 
 
 ---
 
