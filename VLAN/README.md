@@ -27,4 +27,4 @@ This lab demonstrates the configuration of Virtual Local Area Networks (VLANs) u
 
 ## Author
 
-Saleem Al-Rhimi
+Saleem Al-Rahimi
