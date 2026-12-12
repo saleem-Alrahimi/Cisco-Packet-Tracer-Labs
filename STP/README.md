@@ -62,11 +62,9 @@ The following tasks were successfully completed:
 
 ## Author
 
-Saleem Al-Rhimi
+Saleem Al-Rahimi
 
-Cybersecurity Student
-
-University of Sana'a
+Cybersecurity 
 
 ---
 
